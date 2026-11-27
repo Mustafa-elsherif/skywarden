@@ -1,0 +1,14 @@
+# Build context is the repo root; keep only what the API image needs.
+.git/
+ml/
+notebooks/
+web/
+docs/
+assets/
+runs/
+**/__pycache__/
+**/*.pyc
+.venv/
+.env
+.env.*
+!.env.example

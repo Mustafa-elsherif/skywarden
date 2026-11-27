@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="'Segoe UI',Inter,system-ui,sans-serif">
+  <defs>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#8a8f96"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#c9cdc6;stroke-width:1.5;rx:3}
+      .t{fill:#15181b;font-size:13px;font-weight:600}
+      .s{fill:#5b636a;font-size:11px}
+      .lane{fill:#f3f4f1;stroke:#d7dad3;stroke-width:1}
+      .lbl{fill:#7b838a;font-size:11px;font-weight:700;letter-spacing:1.4px}
+      .accent{fill:#e4572e}
+      .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:#5b636a}
+      .ln{stroke:#8a8f96;stroke-width:1.5;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="560" fill="#fbfcfa"/>
+
+  <!-- TRAIN LANE -->
+  <rect class="lane" x="16" y="16" width="928" height="150"/>
+  <text class="lbl" x="30" y="40">TRAIN ONCE · OFFLINE  (ml/)</text>
+  <g>
+    <rect class="box" x="30" y="56" width="150" height="86" rx="3"/>
+    <text class="t" x="44" y="86">Public dataset</text>
+    <text class="s" x="44" y="104">HF kc34251</text>
+    <text class="s" x="44" y="120">1,359 imgs · 1 class</text>
+
+    <rect class="box" x="210" y="56" width="150" height="86" rx="3"/>
+    <text class="t" x="224" y="86">Prepare + split</text>
+    <text class="s" x="224" y="104">85 / 15 train·val</text>
+    <text class="s" x="224" y="120">seed 42 · 512 px</text>
+
+    <rect class="box" x="390" y="56" width="180" height="86" rx="3"/>
+    <text class="t" x="404" y="82">YOLOv8n fine-tune</text>
+    <text class="s" x="404" y="100">COCO-pretrained</text>
+    <text class="s" x="404" y="116">transfer learning</text>
+    <text class="s accent" x="404" y="134">3.1M params</text>
+
+    <rect class="box" x="600" y="56" width="150" height="86" rx="3"/>
+    <text class="t" x="614" y="86">Evaluate</text>
+    <text class="s" x="614" y="104">P · R · mAP</text>
+    <text class="s" x="614" y="120">metrics.json</text>
+
+    <rect class="box" x="780" y="56" width="150" height="86" rx="3"/>
+    <text class="t" x="794" y="86">Export ONNX</text>
+    <text class="s" x="794" y="104">opset 12 · 512²</text>
+    <text class="s" x="794" y="120">NMS in runtime</text>
+
+    <path class="ln" d="M180 99 H208" marker-end="url(#arw)"/>
+    <path class="ln" d="M360 99 H388" marker-end="url(#arw)"/>
+    <path class="ln" d="M570 99 H598" marker-end="url(#arw)"/>
+    <path class="ln" d="M750 99 H778" marker-end="url(#arw)"/>
+  </g>
+
+  <!-- ARTIFACTS -->
+  <rect x="330" y="196" width="300" height="52" rx="3" fill="#15181b"/>
+  <text x="350" y="220" fill="#fff" font-size="13" font-weight="600">Serialized artifact</text>
+  <text x="350" y="238" class="mono" fill="#ff8a63">models/skywarden.onnx</text>
+  <path class="ln" d="M480 166 V194" marker-end="url(#arw)"/>
+  <path class="ln" d="M360 248 L220 300" marker-end="url(#arw)"/>
+  <path class="ln" d="M600 248 L740 300" marker-end="url(#arw)"/>
+
+  <!-- RUNTIME LANES -->
+  <rect class="lane" x="16" y="300" width="455" height="244"/>
+  <text class="lbl" x="30" y="324">IN-BROWSER · GITHUB PAGES · NO BACKEND</text>
+  <rect class="box" x="30" y="338" width="180" height="60" rx="3"/>
+  <text class="t" x="44" y="364">Image / video frame</text>
+  <text class="s" x="44" y="382">stays on device</text>
+  <rect class="box" x="30" y="418" width="180" height="60" rx="3"/>
+  <text class="t" x="44" y="444">ONNX Runtime Web</text>
+  <text class="s" x="44" y="462">WASM inference</text>
+  <rect class="box" x="258" y="338" width="190" height="60" rx="3"/>
+  <text class="t" x="272" y="364">Decode + NMS (TS)</text>
+  <text class="s" x="272" y="382">boxes · confidence</text>
+  <rect class="box" x="258" y="418" width="190" height="60" rx="3"/>
+  <text class="t" x="272" y="444">Threat read-out + UI</text>
+  <text class="s" x="272" y="462">clear → critical</text>
+  <path class="ln" d="M120 398 V416" marker-end="url(#arw)"/>
+  <path class="ln" d="M210 448 H256" marker-end="url(#arw)"/>
+  <path class="ln" d="M353 416 V400" marker-end="url(#arw)"/>
+  <path class="ln" d="M353 338 L353 326" />
+
+  <rect class="lane" x="489" y="300" width="455" height="244"/>
+  <text class="lbl" x="503" y="324">FASTAPI SERVICE · DOCKER</text>
+  <rect class="box" x="503" y="338" width="180" height="60" rx="3"/>
+  <text class="t" x="517" y="364">POST /detect</text>
+  <text class="s" x="517" y="382">ONNX Runtime (CPU)</text>
+  <rect class="box" x="503" y="418" width="180" height="60" rx="3"/>
+  <text class="t" x="517" y="444">POST /explain</text>
+  <text class="s" x="517" y="462">grounded answer</text>
+  <rect class="box" x="731" y="338" width="195" height="60" rx="3"/>
+  <text class="t" x="745" y="364">Detections + threat</text>
+  <text class="s" x="745" y="382">validated JSON</text>
+  <rect class="box" x="731" y="418" width="195" height="60" rx="3"/>
+  <text class="t" x="745" y="438">RAG (TF-IDF) +</text>
+  <text class="s" x="745" y="456">Gemini / local fallback</text>
+  <text class="s" x="745" y="472">multilingual</text>
+  <path class="ln" d="M683 368 H729" marker-end="url(#arw)"/>
+  <path class="ln" d="M683 448 H729" marker-end="url(#arw)"/>
+</svg>

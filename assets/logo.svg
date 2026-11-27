@@ -1,0 +1,17 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SkyWarden">
+  <!-- reticle ring -->
+  <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="2"/>
+  <!-- reticle ticks -->
+  <path d="M24 2.5V9M24 39v6.5M2.5 24H9M39 24h6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <!-- lock arc (accent) -->
+  <path d="M24 5a19 19 0 0 1 19 19" stroke="var(--logo-accent, #E4572E)" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- quadcopter: arms -->
+  <path d="M18 18 30 30M30 18 18 30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <!-- rotors -->
+  <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+  <circle cx="30" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+  <circle cx="18" cy="30" r="3" stroke="currentColor" stroke-width="2"/>
+  <circle cx="30" cy="30" r="3" stroke="var(--logo-accent, #E4572E)" stroke-width="2"/>
+  <!-- body -->
+  <rect x="21" y="21" width="6" height="6" rx="1.5" fill="currentColor"/>
+</svg>

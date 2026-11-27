@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyWarden · Airspace Threat Intelligence</title>
+    <meta
+      name="description"
+      content="SkyWarden detects and classifies drones in an image or video frame, in your browser, with bounding boxes, confidence, and a threat read-out."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%23e4572e' stroke-width='3'/%3E%3Crect x='21' y='21' width='6' height='6' fill='%23e4572e'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="SkyWarden home">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="2" />
+          <path d="M24 2.5V9M24 39v6.5M2.5 24H9M39 24h6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M24 5a19 19 0 0 1 19 19" stroke="var(--logo-accent)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M18 18 30 30M30 18 18 30" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="2" />
+          <circle cx="30" cy="18" r="3" stroke="currentColor" stroke-width="2" />
+          <circle cx="18" cy="30" r="3" stroke="currentColor" stroke-width="2" />
+          <circle cx="30" cy="30" r="3" stroke="var(--logo-accent)" stroke-width="2" />
+          <rect x="21" y="21" width="6" height="6" rx="1.5" fill="currentColor" />
+        </svg>
+        <span>
+          <span class="name">Sky<b>Warden</b></span>
+          <span class="sub tag">Airspace threat intelligence</span>
+        </span>
+      </a>
+      <div class="spacer"></div>
+      <span class="status-pill"><span id="engine-dot" class="dot"></span><span id="engine-status">Loading engine</span></span>
+      <button id="theme-btn" class="iconbtn" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+      <a class="iconbtn" id="repo-link" href="#" target="_blank" rel="noopener" aria-label="Source code" title="Source">↗</a>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <span class="tag">Counter-UAS · on-device vision</span>
+        <h1>Spot the drone before it matters.</h1>
+        <p>
+          Upload an image or video. SkyWarden runs a fine-tuned detector entirely in
+          your browser, with no upload to a server, and returns bounding boxes, confidence,
+          and a plain-language threat read-out.
+        </p>
+      </section>
+
+      <section class="console">
+        <!-- Viewport -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="tag">Viewport</span>
+            <div class="spacer"></div>
+            <span id="dims" class="tag"></span>
+          </div>
+          <div class="panel-body stack">
+            <div id="viewport" class="viewport" tabindex="0" role="img" aria-label="Detection viewport">
+              <div id="placeholder" class="placeholder">
+                <span class="tag">Drop an image or video here</span>
+                <span style="max-width: 38ch">JPG, PNG, or MP4/WebM. Everything runs locally; nothing leaves your device.</span>
+              </div>
+              <canvas id="canvas" class="hidden"></canvas>
+            </div>
+            <div class="toolbar">
+              <button id="upload-btn" class="btn">Upload</button>
+              <button id="sample-btn" class="btn">Load sample</button>
+              <button id="run-btn" class="btn primary" disabled>Run detection</button>
+              <button id="scan-btn" class="btn hidden">Scan video</button>
+              <button id="clear-btn" class="btn" disabled>Clear</button>
+              <input id="file-input" type="file" accept="image/*,video/*" class="hidden" />
+            </div>
+            <div class="toolbar">
+              <div class="control">
+                <label for="conf">Confidence</label>
+                <input id="conf" type="range" min="5" max="90" value="25" />
+                <span id="conf-val" class="mono" style="font-size: 12px">0.25</span>
+              </div>
+              <div class="control">
+                <label for="iou">IoU</label>
+                <input id="iou" type="range" min="10" max="90" value="45" />
+                <span id="iou-val" class="mono" style="font-size: 12px">0.45</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry rail -->
+        <div class="stack">
+          <div class="panel">
+            <div class="panel-head"><span class="tag">Threat read-out</span></div>
+            <div class="panel-body">
+              <div id="threat" class="threat" data-level="clear">
+                <span class="level" id="threat-level">Standby</span>
+                <div class="headline" id="threat-headline">Awaiting a frame</div>
+                <div class="detail" id="threat-detail">Load an image and run detection to assess the airspace.</div>
+                <div class="meter"><span id="threat-meter"></span></div>
+              </div>
+              <div class="section-gap"></div>
+              <div class="stat-grid">
+                <div class="stat"><div class="k">Drones</div><div class="v mono" id="stat-count">—</div></div>
+                <div class="stat"><div class="k">Peak conf.</div><div class="v mono" id="stat-conf">—</div></div>
+                <div class="stat"><div class="k">Inference</div><div class="v mono" id="stat-ms">—</div></div>
+                <div class="stat"><div class="k">Runtime</div><div class="v mono" id="stat-rt">WASM</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><span class="tag">Detections</span><div class="spacer"></div><span id="det-n" class="tag"></span></div>
+            <div class="panel-body">
+              <div id="det-list" class="det-list"><div class="empty-note">No detections yet.</div></div>
+            </div>
+          </div>
+
+          <div class="panel assistant">
+            <div class="panel-head"><span class="tag">Analyst assistant</span><div class="spacer"></div><span id="asst-backend" class="tag">local</span></div>
+            <div class="panel-body">
+              <div class="chips" id="chips"></div>
+              <div id="asst-log" class="log"></div>
+              <form id="ask-form" class="ask">
+                <input id="ask-input" type="text" placeholder="Ask about this detection…" aria-label="Ask the assistant" />
+                <button class="btn" type="submit">Ask</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>SkyWarden · on-device drone detection</span>
+        <span id="model-tag">model: YOLOv8n fine-tuned</span>
+        <span>© 2026 Mustafa ElSherif · MIT</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
